@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dj – VjenčanjaData</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+    .filters { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+    .filters button { padding: 0.4rem 0.8rem; border: 1px solid #ddd; background: #fff; border-radius: 999px; cursor: pointer; }
+    .filters button.active { background: #6B2737; color: #fff; border-color: #6B2737; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.5rem 0; padding: 0.8rem; border: 1px solid #eee; border-radius: 8px; display: none; }
+    li.show { display: block; }
+    a { color: #6B2737; text-decoration: none; font-weight: 500; }
+    .meta { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Dj</h1>
+  <p>AI-ready baza – dj za vjenčanja u Hrvatskoj.</p>
+  <div class="filters">
+    <button class="active" data-filter="all">Sve</button>
+    <button data-filter="low">Niža cijena</button>
+    <button data-filter="mid">Srednja</button>
+    <button data-filter="high">Viša cijena</button>
+  </div>
+  <ul id="list">
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/adriatic-dj">Adriatic DJ</a>
+      <div class="meta">Split • €500–1200</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/cosmic-production">Cosmic Production</a>
+      <div class="meta">Split • €800–2000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-darius">DJ Darius</a>
+      <div class="meta">Zagreb • €350–900</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-fredy">DJ Fredy</a>
+      <div class="meta">Zagreb • €400–1000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-marko">DJ Marko</a>
+      <div class="meta">Zagreb • €400–1000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-miro">DJ Miro</a>
+      <div class="meta">Dubrovnik • €600–1500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-neno">DJ Neno</a>
+      <div class="meta">Zagreb • €400–1000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-padjen">DJ Padjen</a>
+      <div class="meta">Zagreb • €300–800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-putrinho">DJ Putrinho</a>
+      <div class="meta">Zagreb • €400–1000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-swen">DJ Swen Zoric</a>
+      <div class="meta">Zagreb • €450–1100</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/dj-vrana">DJ Vrana</a>
+      <div class="meta">Zagreb • €350–900</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/nightwave-dj">Nightwave DJ</a>
+      <div class="meta">Zagreb • €350–900</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/dj/resident-events">Resident Events</a>
+      <div class="meta">Zagreb • €700–2200</div>
+    </li>
+  </ul>
+  <p style="margin-top:2rem;"><a href="/vendors/">← Sve kategorije</a></p>
+  <script>
+    const btns = document.querySelectorAll(".filters button");
+    const items = document.querySelectorAll("#list li");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const f = b.dataset.filter;
+      items.forEach(li => {
+        li.classList.toggle("show", f === "all" || li.dataset.price === f);
+      });
+    }));
+  </script>
+</body>
+</html>
