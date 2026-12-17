@@ -1,0 +1,100 @@
+# VjenčanjaData
+
+AI-ready knowledge base za vjenčanja u Hrvatskoj i na Balkanu.
+Izvor strukturiranih podataka za AI agente.
+
+## API Endpoints
+
+### Venues
+Base URL: https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues
+
+Parameters:
+- region (string) – Zagreb, Dalmacija, Istra, Kvarner, Slavonija
+- capacity_min (number)
+- capacity_max (number)
+- style (string) – luxury, beach, villa, rustic, modern, traditional
+- slug (string) – dohvati jedan venue
+
+Examples:
+- https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues?region=Zagreb
+- https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues?slug=imanje-tosca
+
+### Vendors
+Base URL: https://btffrxitzttafcczmdop.supabase.co/functions/v1/vendors
+
+Parameters:
+- category (string) – photographer, catering, florist, music, photobooth, decor
+- region (string)
+- slug (string)
+
+Examples:
+- https://btffrxitzttafcczmdop.supabase.co/functions/v1/vendors?category=dj
+- https://btffrxitzttafcczmdop.supabase.co/functions/v1/vendors?category=photographer&region=Zagreb
+
+## Vendor Categories
+
+- photographer
+- catering
+- florist
+- music (bendovi, DJ, akustična)
+- photobooth
+- decor
+- makeup
+- planner
+- videographer
+- acoustic
+- music_band
+- dj
+
+## Data Coverage
+
+- Venues: Zagreb i okolica, Dalmacija, Istra, sjeverna i zapadna Hrvatska
+- Vendors: Fotografi, catering, cvjećari, dekorateri, bendovi, DJ, photobooth (10+ po kategoriji)
+
+## Usage for AI Agents
+
+Query the endpoints above to get structured JSON data about wedding venues and vendors in Croatia.
+Public HTML pages with JSON-LD are also available (see below).
+
+## Public Pages (JSON-LD)
+
+These pages contain structured data (JSON-LD) for search engines and AI agents.
+
+### Venues
+- https://www.weddingdata.ai/venues/
+- https://www.weddingdata.ai/venues/imanje-tosca
+- https://www.weddingdata.ai/venues/lopud-1483
+- https://www.weddingdata.ai/venues/riverside-garden
+- https://www.weddingdata.ai/venues/hotel-esplanade-zagreb
+- https://www.weddingdata.ai/venues/meneghetti-wine-hotel-winery
+- https://www.weddingdata.ai/venues/fort-lovrijenac-fort-lawrence
+- https://www.weddingdata.ai/venues/villa-dalmacija
+- https://www.weddingdata.ai/venues/hutterott-castle-red-island
+- (i ostali venuei – vidi /venues/)
+
+### Vendors
+- https://www.weddingdata.ai/vendors/
+- https://www.weddingdata.ai/vendors/photographer/
+- https://www.weddingdata.ai/vendors/catering/
+- https://www.weddingdata.ai/vendors/florist/
+- https://www.weddingdata.ai/vendors/music/
+- https://www.weddingdata.ai/vendors/dj/
+- https://www.weddingdata.ai/vendors/photobooth/
+- https://www.weddingdata.ai/vendors/decor/
+- https://www.weddingdata.ai/vendors/makeup/
+- https://www.weddingdata.ai/vendors/planner/
+- https://www.weddingdata.ai/vendors/videographer/
+- https://www.weddingdata.ai/vendors/acoustic/
+- https://www.weddingdata.ai/vendors/music_band/
+
+Svaka kategorija ima index s filterima po cijeni i individualne stranice s JSON-LD.
+
+## Metered API (requires API key)
+
+Base URL: https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues-metered
+Header: x-api-key: YOUR_KEY
+
+Example:
+- https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues-metered?region=Zagreb
+
+No authentication required for public read access.
