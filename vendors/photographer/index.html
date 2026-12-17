@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photographer – VjenčanjaData</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+    .filters { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+    .filters button { padding: 0.4rem 0.8rem; border: 1px solid #ddd; background: #fff; border-radius: 999px; cursor: pointer; }
+    .filters button.active { background: #6B2737; color: #fff; border-color: #6B2737; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.5rem 0; padding: 0.8rem; border: 1px solid #eee; border-radius: 8px; display: none; }
+    li.show { display: block; }
+    a { color: #6B2737; text-decoration: none; font-weight: 500; }
+    .meta { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Photographer</h1>
+  <p>AI-ready baza – photographer za vjenčanja u Hrvatskoj.</p>
+  <div class="filters">
+    <button class="active" data-filter="all">Sve</button>
+    <button data-filter="low">Niža cijena</button>
+    <button data-filter="mid">Srednja</button>
+    <button data-filter="high">Viša cijena</button>
+  </div>
+  <ul id="list">
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/av-kreativ">AV Kreativ</a>
+      <div class="meta">Zagreb • €1000–2500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/adriatic-photo">Adriatic Photo</a>
+      <div class="meta">Dubrovnik • €1500–3500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/aleksandar-vrtaric">Aleksandar Vrtarić</a>
+      <div class="meta">Zagreb • €1000–2400</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/antonio-mise">Antonio Mise</a>
+      <div class="meta">Zagreb • €650–2000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/aurea-lux">Aurea Lux Photography</a>
+      <div class="meta">Zagreb • €1000–3000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/dalmacija-lens">Dalmacija Lens</a>
+      <div class="meta">Split • €1000–2500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/foto-nana">Foto Nana</a>
+      <div class="meta">Zagreb • €600–1800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/fotoman-studio">Fotoman Studio</a>
+      <div class="meta">Bjelovar • €700–1600</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/inspira-photo">Inspira Photography</a>
+      <div class="meta">Zagreb • €700–1800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/istra-moments">Istra Moments</a>
+      <div class="meta">Istra • €900–2200</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/kristina-josic">Kristina Josic</a>
+      <div class="meta">Zagreb • €700–2000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/luka-dubroja">Luka Dubroja</a>
+      <div class="meta">Zagreb • €900–2200</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/luka-photography">Luka Photography</a>
+      <div class="meta">Dalmacija • €1200–3000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/magic-mirror">Magic Mirror</a>
+      <div class="meta">Dubrovnik • €400–800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/marina-matija">Marina &amp; Matija Weddings</a>
+      <div class="meta">Zagreb • €1200–2800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/marina-ribar">Marina Ribar</a>
+      <div class="meta">Zagreb • €900–2100</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/marko-car">Marko Car Weddings</a>
+      <div class="meta">Split • €700–2200</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/martina-d">Martina D Photography</a>
+      <div class="meta">Zagreb • €600–1800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/one-day-studio">One Day Studio</a>
+      <div class="meta">Hrvatska • €1500–4000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/q4-organizacija">Q4 Organizacija</a>
+      <div class="meta">Zagreb • €800–2000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/rose-photography">Rose Photography</a>
+      <div class="meta">Zagreb • €800–2000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/split-photo-agency">Split Photo Agency</a>
+      <div class="meta">Split • €800–2500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/stela-horvat">Stela Horvat Weddings</a>
+      <div class="meta">Dubrovnik • €800–2500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/studio-ana">Studio Ana</a>
+      <div class="meta">Zagreb • €800–2500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/studio-ana-zagreb">Studio Ana Zagreb</a>
+      <div class="meta">Zagreb • €800–2000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/vb-cinematography">V&amp;B Cinematography</a>
+      <div class="meta">Zagreb • €1100–2600</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photographer/vanja-vrkljan">Vanja Vrkljan</a>
+      <div class="meta">Zagreb • €900–2800</div>
+    </li>
+  </ul>
+  <p style="margin-top:2rem;"><a href="/vendors/">← Sve kategorije</a></p>
+  <script>
+    const btns = document.querySelectorAll(".filters button");
+    const items = document.querySelectorAll("#list li");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const f = b.dataset.filter;
+      items.forEach(li => {
+        li.classList.toggle("show", f === "all" || li.dataset.price === f);
+      });
+    }));
+  </script>
+</body>
+</html>

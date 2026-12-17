@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catering – VjenčanjaData</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+    .filters { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+    .filters button { padding: 0.4rem 0.8rem; border: 1px solid #ddd; background: #fff; border-radius: 999px; cursor: pointer; }
+    .filters button.active { background: #6B2737; color: #fff; border-color: #6B2737; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.5rem 0; padding: 0.8rem; border: 1px solid #eee; border-radius: 8px; display: none; }
+    li.show { display: block; }
+    a { color: #6B2737; text-decoration: none; font-weight: 500; }
+    .meta { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Catering</h1>
+  <p>AI-ready baza – catering za vjenčanja u Hrvatskoj.</p>
+  <div class="filters">
+    <button class="active" data-filter="all">Sve</button>
+    <button data-filter="low">Niža cijena</button>
+    <button data-filter="mid">Srednja</button>
+    <button data-filter="high">Viša cijena</button>
+  </div>
+  <ul id="list">
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/bercat">Bercat</a>
+      <div class="meta">Zagreb • €50–100 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/catering-amfiteatar">Catering Amfiteatar</a>
+      <div class="meta">Istra • €50–110 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/catering-ivic">Catering Ivić</a>
+      <div class="meta">Zagreb • €50–100 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/catering-muring">Catering Muring</a>
+      <div class="meta">Zagreb • €55–120 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/chefs-catering">Chefs Catering</a>
+      <div class="meta">Zagreb • €55–110 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/cocktail-empire">Cocktail Empire</a>
+      <div class="meta">Zagreb • €15–30 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/creme-brulee">Creme Brulee</a>
+      <div class="meta">Zagreb • €60–130 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/dalmacija-catering">Dalmacija Catering</a>
+      <div class="meta">Dalmacija • €50–110 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/dalmatian-feast">Dalmatian Feast</a>
+      <div class="meta">Split • €55–110 po osobi</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/catering/dolce-mondo">Dolce Mondo</a>
+      <div class="meta">Zagreb • €400–1000 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/dolis">Dolis</a>
+      <div class="meta">Dalmacija • €50–100 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/istarska-kuhinja">Istarska Kuhinja</a>
+      <div class="meta">Istra • €55–120 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/istra-catering">Istra Catering</a>
+      <div class="meta">Istra • €55–120 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/katarina-catering">Katarina Catering</a>
+      <div class="meta">Zagreb • €45–90 po osobi</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/catering/koji-ti-je-kolac">Koji Ti Je Kolač</a>
+      <div class="meta">Zagreb • €300–800 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/mbe-catering">MBE Catering</a>
+      <div class="meta">Dalmacija • €40–85 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/rent-za-event">Rent Za Event</a>
+      <div class="meta">Zagreb • €45–90 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/bon-appetit">Restoran Bon Appetit</a>
+      <div class="meta">Zagreb • €60–120 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/pyrus">Restoran Pyrus</a>
+      <div class="meta">Zagreb • €55–110 po osobi</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/catering/retro-barista">Retro Barista</a>
+      <div class="meta">Zagreb • €200–500 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/salona-catering">Salona Catering</a>
+      <div class="meta">Dalmacija • €45–95 po osobi</div>
+    </li>
+    <li class="show" data-price="low">
+      <a href="/vendors/catering/seven-wedding">Seven Wedding &amp; Events</a>
+      <div class="meta">Dalmacija • €55–115 po osobi</div>
+    </li>
+  </ul>
+  <p style="margin-top:2rem;"><a href="/vendors/">← Sve kategorije</a></p>
+  <script>
+    const btns = document.querySelectorAll(".filters button");
+    const items = document.querySelectorAll("#list li");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const f = b.dataset.filter;
+      items.forEach(li => {
+        li.classList.toggle("show", f === "all" || li.dataset.price === f);
+      });
+    }));
+  </script>
+</body>
+</html>
