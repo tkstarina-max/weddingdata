@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API za AI agente | VjenčanjaData</title>
+  <meta name="description" content="Strukturirani podaci o vjenčanjima u Hrvatskoj. API za AI agente – €0.02 po upitu.">
+  <link rel="canonical" href="https://weddingdata.ai/developers">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.6; color: #1a1a1a; }
+    h1 { font-size: 2.2rem; }
+    .price { background: #f8f6f3; padding: 1.2rem; border-radius: 8px; margin: 1.5rem 0; }
+    .price strong { font-size: 1.4rem; color: #2a7; }
+    code { background: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
+    pre { background: #f4f4f4; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.9rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>API za AI agente</h1>
+  <p>Strukturirani podaci o vjenčanim lokacijama i dobavljačima u Hrvatskoj. Za AI agente, planere i developere.</p>
+
+  <div class="price">
+    <strong>€0.02 po upitu</strong>
+    <p>Metered billing preko Stripea. Plaćaš samo ono što koristiš.</p>
+  </div>
+
+  <h2>Endpoint</h2>
+  <pre>GET https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues-metered
+Header: x-api-key: tvoj_api_key</pre>
+
+  <h2>Parametri</h2>
+  <ul>
+    <li><code>region</code> – Zagreb, Dalmacija, Istra, Kvarner, Slavonija</li>
+    <li><code>slug</code> – dohvati jedan venue (npr. imanje-tosca)</li>
+    <li><code>capacity_min</code> / <code>capacity_max</code></li>
+  </ul>
+
+  <h2>Primjer</h2>
+  <pre>curl -H "x-api-key: vd_live_xxx" \
+  "https://btffrxitzttafcczmdop.supabase.co/functions/v1/venues-metered?region=Zagreb"</pre>
+
+  <h2>Kako dobiti API key</h2>
+  <p>Javi se na <a href="mailto:hello@weddingdata.ai">hello@weddingdata.ai</a> ili otvori Stripe Customer Portal (uskoro). Dobiješ key vezan za tvoj Stripe customer_id. Svaki uspješan upit se automatski naplaćuje.</p>
+
+  <h2>Besplatno</h2>
+  <p>Public HTML stranice s JSON-LD ostaju besplatne:<br>
+  <a href="https://weddingdata.ai/venues/">weddingdata.ai/venues/</a></p>
+
+  <footer>
+    <p>VjenčanjaData – AI-ready baza za vjenčanja.</p>
+  </footer>
+</body>
+</html>
