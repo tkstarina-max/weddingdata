@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photobooth – VjenčanjaData</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+    .filters { display: flex; gap: 0.5rem; margin: 1rem 0; flex-wrap: wrap; }
+    .filters button { padding: 0.4rem 0.8rem; border: 1px solid #ddd; background: #fff; border-radius: 999px; cursor: pointer; }
+    .filters button.active { background: #6B2737; color: #fff; border-color: #6B2737; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.5rem 0; padding: 0.8rem; border: 1px solid #eee; border-radius: 8px; display: none; }
+    li.show { display: block; }
+    a { color: #6B2737; text-decoration: none; font-weight: 500; }
+    .meta { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Photobooth</h1>
+  <p>AI-ready baza – photobooth za vjenčanja u Hrvatskoj.</p>
+  <div class="filters">
+    <button class="active" data-filter="all">Sve</button>
+    <button data-filter="low">Niža cijena</button>
+    <button data-filter="mid">Srednja</button>
+    <button data-filter="high">Viša cijena</button>
+  </div>
+  <ul id="list">
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/360-booth">360 Booth</a>
+      <div class="meta">Zagreb • €500–1000</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/catch-the-moment">Catch the Moment</a>
+      <div class="meta">Zagreb • €250–500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/gif-booth">GIF Booth</a>
+      <div class="meta">Zagreb • €350–700</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/istra-booth">Istra Booth</a>
+      <div class="meta">Istra • €280–500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/magic-mirror">Magic Mirror</a>
+      <div class="meta">Zagreb • €400–800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/magic-mirror-hr">Magic Mirror HR</a>
+      <div class="meta">Dubrovnik • €400–700</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/mirror-booth-hr">Mirror Booth HR</a>
+      <div class="meta">Zagreb • €400–800</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/open-air-booth">Open Air Booth</a>
+      <div class="meta">Dalmacija • €350–600</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/photo-booth-hr">Photo Booth HR</a>
+      <div class="meta">Zagreb • €300–600</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/photobooth-hr">PhotoBooth HR</a>
+      <div class="meta">Zagreb • €250–500</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/selfie-station">Selfie Station</a>
+      <div class="meta">Split • €350–700</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/smile-booth">Smile Booth</a>
+      <div class="meta">Dalmacija • €300–550</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/snap-smile">Snap &amp; Smile</a>
+      <div class="meta">Zagreb • €280–550</div>
+    </li>
+    <li class="show" data-price="high">
+      <a href="/vendors/photobooth/zagreb-booth">Zagreb Booth</a>
+      <div class="meta">Zagreb • €250–450</div>
+    </li>
+  </ul>
+  <p style="margin-top:2rem;"><a href="/vendors/">← Sve kategorije</a></p>
+  <script>
+    const btns = document.querySelectorAll(".filters button");
+    const items = document.querySelectorAll("#list li");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const f = b.dataset.filter;
+      items.forEach(li => {
+        li.classList.toggle("show", f === "all" || li.dataset.price === f);
+      });
+    }));
+  </script>
+</body>
+</html>
